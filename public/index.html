@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeloRide — Bike Rentals Across India</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top velo-nav">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand velo-logo" href="#">
+        <span class="logo-icon">⚡</span> VeloRide
+      </a>
+      <div class="ms-auto d-flex align-items-center gap-3">
+        <button class="btn btn-ghost-outline" onclick="openRideModal('start')">
+          <i class="bi bi-play-circle me-1"></i> Start Ride
+        </button>
+        <button class="btn btn-ghost-outline" onclick="openRideModal('end')">
+          <i class="bi bi-stop-circle me-1"></i> Return Bike
+        </button>
+        <button class="btn btn-accent" onclick="openRideModal('status')">
+          <i class="bi bi-qr-code me-1"></i> My Code
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section" id="home">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="container position-relative z-2">
+      <div class="row align-items-center min-vh-100">
+        <div class="col-lg-6 hero-content">
+          <div class="hero-badge mb-3">
+            <span>🇮🇳 Available in 15+ Cities</span>
+          </div>
+          <h1 class="hero-title">Ride Free.<br>Explore India.</h1>
+          <p class="hero-subtitle">Scooters, bikes & mountain cruisers on demand. Book in seconds, ride in minutes.</p>
+
+          <!-- Location Detect -->
+          <div class="location-card mt-4">
+            <div class="location-status" id="locationStatus">
+              <div class="loc-icon">
+                <i class="bi bi-geo-alt-fill"></i>
+              </div>
+              <div>
+                <div class="loc-label">Your Location</div>
+                <div class="loc-value" id="detectedCity">Detecting...</div>
+              </div>
+              <button class="btn btn-sm btn-detect ms-auto" id="detectBtn" onclick="detectLocation()">
+                <i class="bi bi-crosshair2 me-1"></i> Detect
+              </button>
+            </div>
+            <div class="loc-divider">or</div>
+            <div class="manual-select">
+              <select class="form-select city-select" id="citySelect" onchange="onCitySelect()">
+                <option value="">Select a city manually</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn btn-hero mt-4" onclick="scrollToBikes()">
+            <i class="bi bi-bicycle me-2"></i> Find Bikes Near Me
+          </button>
+        </div>
+        <div class="col-lg-6 d-none d-lg-block">
+          <div class="hero-visual">
+            <div class="hero-stats-float">
+              <div class="stat-pill">
+                <span class="stat-num">500+</span>
+                <span class="stat-label">Bikes</span>
+              </div>
+              <div class="stat-pill stat-pill-2">
+                <span class="stat-num">₹50/hr</span>
+                <span class="stat-label">Starting at</span>
+              </div>
+              <div class="stat-pill stat-pill-3">
+                <span class="stat-num">15+</span>
+                <span class="stat-label">Cities</span>
+              </div>
+            </div>
+            <div class="bike-illustration">
+              <div class="bike-icon-big">🏍️</div>
+              <div class="road-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Scroll Arrow -->
+    <div class="scroll-arrow" onclick="scrollToBikes()">
+      <i class="bi bi-chevron-double-down"></i>
+    </div>
+  </section>
+
+  <!-- BIKES SECTION -->
+  <section class="bikes-section" id="bikes">
+    <div class="container-fluid px-4 px-lg-5">
+      <!-- Section Header -->
+      <div class="section-header">
+        <div class="row align-items-end">
+          <div class="col-lg-6">
+            <div class="section-tag">Available Now</div>
+            <h2 class="section-title" id="bikeSectionTitle">Find Your Ride</h2>
+            <p class="section-sub" id="bikeSectionCity">Select a city above to see available bikes</p>
+          </div>
+          <div class="col-lg-6 d-flex align-items-end justify-content-lg-end mt-3 mt-lg-0">
+            <div class="results-summary" id="resultsSummary"></div>
+          </div>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="category-filters mt-4" id="categoryFilters">
+          <button class="cat-btn active" data-cat="" onclick="filterCategory(this, '')">
+            <i class="bi bi-grid-fill me-2"></i>All Vehicles
+          </button>
+          <button class="cat-btn" data-cat="1" onclick="filterCategory(this, '1')">
+            <span class="cat-emoji">🛵</span> Scooters
+          </button>
+          <button class="cat-btn" data-cat="2" onclick="filterCategory(this, '2')">
+            <span class="cat-emoji">🏍️</span> Normal Bikes
+          </button>
+          <button class="cat-btn" data-cat="3" onclick="filterCategory(this, '3')">
+            <span class="cat-emoji">🚵</span> Mountain Bikes
+          </button>
+        </div>
+      </div>
+
+      <!-- Bikes Grid -->
+      <div id="bikesGrid" class="bikes-grid mt-4">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">📍</div>
+          <h4>Choose Your City</h4>
+          <p>Use location detection or select a city to browse available bikes</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-tag">Simple Process</div>
+        <h2 class="section-title">How It Works</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="how-card">
+            <div class="how-num">01</div>
+            <div class="how-icon">📍</div>
+            <h5>Pick Your City</h5>
+            <p>Auto-detect or manually choose from 15+ cities across India</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="how-card">
+            <div class="how-num">02</div>
+            <div class="how-icon">🏍️</div>
+            <h5>Choose a Bike</h5>
+            <p>Pick from scooters, bikes or mountain bikes that suit your ride</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="how-card">
+            <div class="how-num">03</div>
+            <div class="how-icon">🔑</div>
+            <h5>Get Your Code</h5>
+            <p>Receive a unique booking code. Enter it at the station to start</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="how-card">
+            <div class="how-num">04</div>
+            <div class="how-icon">💰</div>
+            <h5>Pay & Return</h5>
+            <p>Return the bike, enter code again. Pay only for time used</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal fade" id="bookingModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content velo-modal">
+        <div class="modal-header border-0 pb-0">
+          <div>
+            <h5 class="modal-title" id="bookingModalTitle">Book Your Ride</h5>
+            <p class="modal-subtitle" id="bookingModalSubtitle"></p>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="bookingModalBody">
+          <!-- Dynamic content -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIDE MODAL (Start/End/Status) -->
+  <div class="modal fade" id="rideModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content velo-modal">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title" id="rideModalTitle">Ride Actions</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="rideModalBody">
+          <!-- Dynamic content -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:9999">
+    <div id="toastEl" class="toast velo-toast align-items-center border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastBody">Message here</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

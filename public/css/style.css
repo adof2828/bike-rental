@@ -1,0 +1,903 @@
+/* ==========================================
+   VELORIDE — BIKE RENTAL INDIA
+   Design: Dark industrial with orange fire accents
+   ========================================== */
+
+:root {
+  --bg-base: #0a0a0f;
+  --bg-card: #111118;
+  --bg-card-2: #16161f;
+  --bg-elevated: #1c1c28;
+  --accent: #ff6b00;
+  --accent-warm: #ff8c38;
+  --accent-glow: rgba(255, 107, 0, 0.25);
+  --accent-border: rgba(255, 107, 0, 0.3);
+  --text-primary: #f0ede8;
+  --text-secondary: #8a8799;
+  --text-muted: #4d4a5a;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --border: rgba(255,255,255,0.07);
+  --border-hover: rgba(255,255,255,0.15);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow-card: 0 4px 32px rgba(0,0,0,0.4);
+  --shadow-glow: 0 0 40px rgba(255,107,0,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ---- NAVBAR ---- */
+.velo-nav {
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.velo-logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary) !important;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.logo-icon {
+  background: var(--accent);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+/* ---- BUTTONS ---- */
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.btn-accent:hover {
+  background: var(--accent-warm);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.btn-ghost-outline {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  padding: 9px 20px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+}
+.btn-ghost-outline:hover {
+  border-color: var(--accent-border);
+  color: var(--accent-warm);
+  background: var(--accent-glow);
+}
+
+.btn-hero {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 0 0 0 var(--accent-glow);
+}
+.btn-hero:hover {
+  background: var(--accent-warm);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px var(--accent-glow);
+}
+
+/* ---- HERO SECTION ---- */
+.hero-section {
+  position: relative;
+  background: var(--bg-base);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+  opacity: 0.6;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.hero-orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(255,107,0,0.15), transparent);
+  top: -100px; right: -100px;
+}
+.hero-orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,140,56,0.08), transparent);
+  bottom: 0; left: 0;
+}
+
+.hero-content { padding-top: 80px; }
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,107,0,0.12);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-warm);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  animation: fadeInUp 0.6s ease both;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: var(--text-primary);
+  animation: fadeInUp 0.6s ease 0.1s both;
+}
+
+.hero-subtitle {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin-top: 1rem;
+  animation: fadeInUp 0.6s ease 0.2s both;
+  font-weight: 300;
+}
+
+/* ---- LOCATION CARD ---- */
+.location-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  animation: fadeInUp 0.6s ease 0.3s both;
+  max-width: 520px;
+}
+
+.location-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.loc-icon {
+  width: 44px; height: 44px;
+  background: var(--accent-glow);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.loc-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.loc-value {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.btn-detect {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.btn-detect:hover { background: var(--accent-warm); color: #fff; }
+
+.loc-divider {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin: 14px 0;
+  position: relative;
+}
+.loc-divider::before, .loc-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 44%;
+  height: 1px;
+  background: var(--border);
+}
+.loc-divider::before { left: 0; }
+.loc-divider::after { right: 0; }
+
+.city-select {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 10px;
+  padding: 10px 14px;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.city-select:focus {
+  outline: none;
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+.city-select option { background: var(--bg-card); color: var(--text-primary); }
+
+/* ---- HERO VISUAL ---- */
+.hero-visual {
+  position: relative;
+  height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bike-illustration {
+  text-align: center;
+  animation: float 3s ease-in-out infinite;
+}
+
+.bike-icon-big {
+  font-size: 160px;
+  filter: drop-shadow(0 20px 40px rgba(255,107,0,0.3));
+  line-height: 1;
+}
+
+.road-line {
+  width: 200px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  margin: 20px auto 0;
+  border-radius: 2px;
+  animation: roadPulse 2s ease-in-out infinite;
+}
+
+.hero-stats-float {
+  position: absolute;
+  top: 0; right: 0; left: 0; bottom: 0;
+  pointer-events: none;
+}
+
+.stat-pill {
+  position: absolute;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--shadow-card);
+  animation: fadeInUp 0.8s ease 0.5s both;
+}
+.stat-pill-2 { top: 30%; right: 0; animation-delay: 0.7s; }
+.stat-pill-3 { bottom: 15%; left: 5%; animation-delay: 0.9s; }
+.stat-pill:first-child { top: 10%; left: 5%; }
+
+.stat-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--accent);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.scroll-arrow {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+/* ---- BIKES SECTION ---- */
+.bikes-section {
+  padding: 80px 0;
+  background: var(--bg-base);
+  min-height: 80vh;
+}
+
+.section-header { margin-bottom: 10px; }
+
+.section-tag {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.section-sub {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-top: 4px;
+}
+
+.results-summary {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 50px;
+}
+
+/* ---- CATEGORY FILTERS ---- */
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cat-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cat-btn:hover, .cat-btn.active {
+  background: var(--accent-glow);
+  border-color: var(--accent-border);
+  color: var(--accent-warm);
+}
+.cat-emoji { font-size: 1rem; }
+
+/* ---- BIKES GRID ---- */
+.bikes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.bike-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+  animation: fadeInUp 0.5s ease both;
+}
+.bike-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+}
+.bike-card.rented { opacity: 0.65; }
+.bike-card.rented:hover { transform: none; box-shadow: none; }
+
+.bike-card-header {
+  background: var(--bg-elevated);
+  padding: 24px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.bike-emoji {
+  font-size: 56px;
+  line-height: 1;
+  display: block;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 4px 12px rgba(255,107,0,0.2));
+}
+
+.bike-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255,107,0,0.1);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-warm);
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.status-available {
+  background: rgba(34,197,94,0.15);
+  color: var(--success);
+  border: 1px solid rgba(34,197,94,0.3);
+}
+.status-rented {
+  background: rgba(239,68,68,0.15);
+  color: var(--danger);
+  border: 1px solid rgba(239,68,68,0.3);
+}
+
+.bike-card-body {
+  padding: 20px;
+}
+
+.bike-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.bike-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.bike-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bike-price {
+  display: flex;
+  flex-direction: column;
+}
+.price-amount {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+.price-unit {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-book {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-book:hover {
+  background: var(--accent-warm);
+  transform: scale(1.02);
+}
+.btn-book:disabled {
+  background: var(--text-muted);
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-unavailable {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid rgba(239,68,68,0.3);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  cursor: not-allowed;
+}
+
+/* ---- EMPTY STATE ---- */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+}
+.empty-icon { font-size: 64px; margin-bottom: 16px; }
+.empty-state h4 { font-family: var(--font-display); font-size: 1.4rem; color: var(--text-secondary); margin-bottom: 8px; }
+
+/* ---- HOW IT WORKS ---- */
+.how-section {
+  padding: 100px 0;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.how-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s;
+  height: 100%;
+}
+.how-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+}
+.how-num {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--border);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.how-icon {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+  display: block;
+}
+.how-card h5 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.how-card p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ---- MODALS ---- */
+.velo-modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text-primary);
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+.modal-subtitle { color: var(--text-muted); font-size: 0.875rem; margin-top: 4px; }
+.btn-close-white { filter: invert(1) opacity(0.5); }
+.btn-close-white:hover { filter: invert(1) opacity(0.9); }
+
+/* Modal form */
+.velo-form-group {
+  margin-bottom: 16px;
+}
+.velo-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+.velo-input {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+.velo-input:focus {
+  outline: none;
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+.velo-input::placeholder { color: var(--text-muted); }
+
+/* Booking summary card */
+.booking-summary {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.summary-row:last-child { border-bottom: none; }
+.summary-label { color: var(--text-muted); }
+.summary-value { font-weight: 600; color: var(--text-primary); }
+.summary-value.accent { color: var(--accent); font-family: var(--font-display); font-size: 1.1rem; }
+
+/* Booking Code Display */
+.booking-code-display {
+  background: linear-gradient(135deg, rgba(255,107,0,0.1), rgba(255,107,0,0.05));
+  border: 2px dashed var(--accent-border);
+  border-radius: 16px;
+  padding: 30px;
+  text-align: center;
+  margin: 20px 0;
+}
+.booking-code-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.booking-code-value {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 6px;
+  line-height: 1;
+}
+.booking-code-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+
+/* Ride code input */
+.code-input-big {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+
+/* Bill card */
+.bill-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent-border);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.bill-amount {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+.bill-duration {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+.bill-detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  font-size: 0.875rem;
+}
+.bill-detail-row span:first-child { color: var(--text-muted); }
+.bill-detail-row span:last-child { color: var(--text-primary); font-weight: 500; }
+
+/* TOAST */
+.velo-toast {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+.velo-toast .toast-body { font-size: 0.9rem; }
+
+/* ---- LOADING ---- */
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px;
+  grid-column: 1 / -1;
+  color: var(--text-muted);
+  gap: 12px;
+}
+.spinner-ring {
+  width: 28px; height: 28px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ---- ANIMATIONS ---- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes roadPulse {
+  0%, 100% { opacity: 0.4; width: 150px; }
+  50% { opacity: 1; width: 220px; }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255,107,0,0.4); }
+  70% { box-shadow: 0 0 0 16px rgba(255,107,0,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,107,0,0); }
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+  .bikes-grid { grid-template-columns: 1fr; }
+  .hero-title { font-size: 2.5rem; letter-spacing: -1px; }
+  .booking-code-value { font-size: 2rem; letter-spacing: 4px; }
+  .bill-amount { font-size: 2.5rem; }
+  .code-input-big { font-size: 1.4rem; letter-spacing: 4px; }
+}
+
+@media (max-width: 576px) {
+  .velo-nav .d-flex.gap-3 { gap: 8px !important; }
+  .btn-ghost-outline { padding: 7px 12px; font-size: 0.78rem; }
+  .btn-accent { padding: 7px 14px; font-size: 0.78rem; }
+}
+
+/* ---- ACTIVE RIDE TIMER ---- */
+.timer-display {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--success);
+  text-align: center;
+  letter-spacing: 2px;
+  animation: pulse-ring 2s ease-in-out infinite;
+  border-radius: 12px;
+  padding: 12px;
+}
+.timer-card {
+  background: rgba(34,197,94,0.07);
+  border: 1px solid rgba(34,197,94,0.2);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* ---- SUCCESS / ERROR STATES ---- */
+.success-icon {
+  font-size: 4rem;
+  text-align: center;
+  margin-bottom: 12px;
+  animation: fadeInUp 0.4s ease both;
+}
+.error-message {
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.2);
+  color: var(--danger);
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  margin-top: 10px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
